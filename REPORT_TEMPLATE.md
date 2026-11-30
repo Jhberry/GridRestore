@@ -5,40 +5,38 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 ## 1. Team and project
 
 - **Project** GridRestore
-- **Student A (Parts 1, 2, 3, 7)** [Partner A — enter your full name.]
-- **Student B (Parts 4, 5, 6)** [Student B — enter your full name.]
+- **Student A (Parts 1, 2, 3, 7)** Joshua Berry
+- **Student B (Parts 4, 5, 6)** Nathan Hoang
 
-**Why we chose GridRestore** [Team — confirm this draft reflects your reason for choosing the project.]
+**Why we chose GridRestore** 
 
-We chose GridRestore because storm recovery makes it easy to see how algorithm choices affect which repairs a crew can complete in one shift. The same simulated outage data lets us compare repair plans and see how a downed line can cut neighborhoods off from the substation.
+We chose GridRestore because there have been a lot of power outages, and we are interested in understanding how crews prioritize which outages to fix first.
 
 ## 2. Links
 
 - **Live app** [Team — insert the Streamlit Community Cloud URL after deployment.]
-- **GitHub repository** [Jhberry/GridRestore](https://github.com/Jhberry/GridRestore). [Team — verify public access before submitting.]
+- **GitHub repository** [Jhberry/GridRestore](https://github.com/Jhberry/GridRestore). 
 
 ## 3. Self-check result
 
-The current checkout passes Parts 1–6 and 8. The shortcut check passes. Part 7 still reports “NOT STARTED” because the checkout contains the starter function.
+The current checkout passes Parts 1–8. The shortcut check passes.
 
-**Partner A — add your completed `kmp_search` to this checkout, rerun `python check_project.py`, and replace this note with a screenshot showing the final summary and rules check.**
+![alt text](image.png)
 
 ## 4. Big-O table
 
-Here, `n` is the number of records, items, heap entries, or stops for the function being measured. `C` is the shift capacity, `V` is the number of graph vertices, `E` is the number of edges, and `p` is the number of 2-opt passes.
-
-| Part | Function | Time complexity | Reason |
+| Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | `build_index` | [Partner A] | [Explain the cost of indexing the records and checking for duplicates.] |
-| 2 | `merge_sort` | [Partner A] | [Explain the cost of the merge steps across the recursion levels.] |
-| 2 | `lower_bound` | [Partner A] | [Explain how the search range changes each step.] |
-| 3 | `MinHeap.push` / `pop` | [Partner A] | [Explain how far an entry can move through the heap.] |
+| 1 | `build_index` | O(n) | Each record is checked once using dictionary and set lookups. |
+| 2 | `merge_sort` | O(n log n) | The list is divided into smaller halves, and each level takes O(n) time to merge. |
+| 2 | `lower_bound` | O(log n) | The search area is cut in half with each comparison. |
+| 3 | `MinHeap.push` / `pop` | O(log n) | An item moves up or down the heap, one level at a time. |
 | 4 | `greedy_select` | `O(n log n)` | Merge sort ranks the jobs by points per hour, followed by one linear pass that takes jobs as they fit. |
 | 5 | `dp_select` | `O(nC)` | The table considers up to `C + 1` capacities for each job, followed by a single backward pass to recover the selected jobs. |
 | 6 | `bfs_reachable` | `O(V + E)` | Each reachable vertex is queued once, and visiting it scans its adjacency list once. |
 | 6 | `dijkstra` | `O((V + E) log V)` | The algorithm checks outgoing road links and uses the min-heap to process candidate distances at logarithmic cost per heap operation. |
 | 6 | `mst_kruskal` | `O(V + E log E)` | The algorithm initializes one set per vertex, sorts the edges by cost, and checks each edge with union-find. |
-| 7 | `kmp_search` | [Partner A] | [Explain the cost of building the failure table and scanning the text.] |
+| 7 | `kmp_search` | O(n + m) | The LPS table takes O(m) to build, and searching the text takes O(n). |
 | 8 | `tour_brute_force` | `O(n · n!)` | There are `n!` stop orders, and scoring each order visits all `n` stops and includes the return leg. |
 | 8 | `tour_heuristic` | `O(n² + p · n²)` | Nearest neighbor scans the remaining stops at each step, and each 2-opt pass checks all pairs of segment endpoints with constant-time cost calculations. |
 
@@ -89,6 +87,6 @@ With 50 stops, the exact solver would need to check `50!`, or roughly `3 × 10�
 
 ## 9. Contributions
 
-**Student A** [Partner A — write 2–3 sentences about what you implemented in Parts 1, 2, 3, and 7, the tests you ran, and your contribution to Part 8 if applicable.]
+**Student A** I worked on Parts 1, 2, 3, and 7 of the project. I implemented the hash table, merge sort, binary search, MinHeap, and KMP search. I also tested my functions to make sure they worked correctly with the project.
 
-**Student B (draft)** My portion covers the greedy and dynamic programming repair planners and the graph algorithms for drive routes, network cost, and line failures. I verified the planning and graph results with the project self-check and the app, including the 8-hour shift comparison, and helped implement and test the two tour solvers in Part 8.
+**Student B** My portion covers the greedy and dynamic programming repair planners and the graph algorithms for drive routes, network cost, and line failures. I verified the planning and graph results with the project self-check and the app, including the 8-hour shift comparison, and helped implement and test the two tour solvers in Part 8.
