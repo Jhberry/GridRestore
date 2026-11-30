@@ -14,7 +14,7 @@ We chose GridRestore because there have been a lot of power outages, and we are 
 
 ## 2. Links
 
-- **Live app** [Team — insert the Streamlit Community Cloud URL after deployment.]
+- **Live app** https://gridrestore-4wx2b3nqhdrtxjxrxlyh5e.streamlit.app/
 - **GitHub repository** [Jhberry/GridRestore](https://github.com/Jhberry/GridRestore). 
 
 ## 3. Self-check result
